@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hồ Sơ Cá Nhân | Trần Quốc Anh</title>
+    <style>
+        /* --- CSS STYLES --- */
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary-color: #2c3e50; /* Xanh đen đậm */
+            --secondary-color: #34495e; /* Xanh đen nhạt hơn */
+            --accent-color: #e67e22; /* Cam nổi bật */
+            --text-color: #333;
+            --light-bg: #ecf0f1; 
+            --white: #ffffff;
+        }
+
+        body {
+            background-color: var(--light-bg);
+            color: var(--text-color);
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        header {
+            background-color: var(--primary-color);
+            color: var(--white);
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-color);
+        }
+
+        section {
+            padding: 100px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background-color: var(--accent-color);
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+
+        #hero {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: var(--white);
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            padding-top: 0;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+            max-width: 700px;
+            opacity: 0.9;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background-color: var(--accent-color);
+            color: var(--white);
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: bold;
+            transition: background-color 0.3s, transform 0.3s;
+        }
+
+        .btn:hover {
+            background-color: #d35400;
+            transform: translateY(-3px);
+        }
+
+        #about {
+            background-color: var(--white);
+        }
+
+        .about-content {
+            display: flex;
+            gap: 50px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .about-text {
+            flex: 2;
+        }
+
+        .about-skills {
+            flex: 1;
+            background-color: var(--light-bg);
+            padding: 30px;
+            border-radius: 10px;
+        }
+
+        .skills-list {
+            list-style: none;
+        }
+
+        .skills-list li {
+            background-color: var(--primary-color);
+            color: var(--white);
+            display: inline-block;
+            padding: 8px 15px;
+            margin: 5px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .portfolio-item {
+            background-color: var(--white);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .portfolio-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .portfolio-img {
+            width: 100%;
+            height: 200px;
+            background-color: #ddd;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #777;
+            font-weight: bold;
+        }
+
+        .portfolio-info {
+            padding: 20px;
+        }
+
+        .portfolio-info h3 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        .portfolio-info p {
+            font-size: 0.95rem;
+            color: #666;
+            margin-bottom: 15px;
+        }
+
+        #contact {
+            background-color: var(--white);
+            text-align: center;
+        }
+
+        .contact-content p {
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+            color: #555;
+        }
+
+        .contact-details {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .contact-method {
+            background-color: var(--light-bg);
+            padding: 20px;
+            border-radius: 10px;
+            min-width: 250px;
+        }
+
+        .contact-method h4 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        footer {
+            background-color: var(--primary-color);
+            color: var(--white);
+            text-align: center;
+            padding: 2rem 0;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            .hero-content p {
+                font-size: 1rem;
+            }
+            .section-title {
+                font-size: 2rem;
+            }
+            .nav-links {
+                display: none;
+            }
+            .about-content {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav>
+            <div class="logo">TQA PROFILE</div>
+            <ul class="nav-links">
+                <li><a href="#hero">Trang chủ</a></li>
+                <li><a href="#about">Giới thiệu</a></li>
+                <li><a href="#portfolio">Dự án</a></li>
+                <li><a href="#contact">Liên hệ</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="hero">
+        <div class="hero-content">
+            <h1>Tôi là Trần Quốc Anh</h1>
+            <p>Hiện là một **Sinh viên** đầy nhiệt huyết với niềm đam mê sáng tạo ra những sản phẩm công nghệ hữu ích, đặc biệt là trong lĩnh vực lập trình và phát triển trò chơi.</p>
+            <a href="#about" class="btn">Tìm hiểu thêm về tôi</a>
+        </div>
+    </section>
+
+    <section id="about">
+        <h2 class="section-title">Về Bản Thân</h2>
+        <div class="about-content">
+            <div class="about-text">
+                <p>Chào bạn! Tôi là một sinh viên năng động, luôn tò mò và thích khám phá những công nghệ mới. Tôi đang trong quá trình tích lũy kiến thức và kinh nghiệm thực tế về công nghệ thông tin, với mục tiêu trở thành một chuyên gia trong tương lai.</p>
+                <br>
+                <p>Tôi tin rằng sự kết hợp giữa kiến thức học thuật và tinh thần tự học, sáng tạo là chìa khóa để thành công. Hãy cùng khám phá những kỹ năng và dự án mà tôi đã thực hiện.</p>
+            </div>
+            <div class="about-skills">
+                <h3>Các Kỹ Năng Chính</h3>
+                <br>
+                <ul class="skills-list">
+                    <li>Python & Pygame</li>
+                    <li>HTML5 & CSS3</li>
+                    <li>JavaScript</li>
+                    <li>Lập trình Game 2D</li>
+                    <li>Tư duy Logic</li>
+                    <li>Quản lý dự án nhỏ</li>
+                    <li>Tự học & Nghiên cứu</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="portfolio">
+        <h2 class="section-title">Dự Án Nổi Bật</h2>
+        <div class="portfolio-grid">
+            
+            <div class="portfolio-item">
+                <div class="portfolio-img">Hành trình Gravim</div>
+                <div class="portfolio-info">
+                    <h3>Game Gravim (Python)</h3>
+                    <p>Một trò chơi 2D được phát triển bằng ngôn ngữ Python và thư viện Pygame, với các hiệu ứng vật lý và animation mượt mà.</p>
+                    <p><strong>Công nghệ:</strong> Python, Pygame, [Công nghệ khác]</p>
+                </div>
+            </div>
+
+            <div class="portfolio-item">
+                <div class="portfolio-img">Trang Web Profile</div>
+                <div class="portfolio-info">
+                    <h3>Trang Web Cá Nhân này</h3>
+                    <p>Đây là trang web bạn đang xem, được thiết kế để giới thiệu bản thân, kỹ năng và dự án.</p>
+                    <p><strong>Công nghệ:</strong> HTML5, CSS3, JavaScript</p>
+                </div>
+            </div>
+
+            <div class="portfolio-item">
+                <div class="portfolio-img">[Dự án 3]</div>
+                <div class="portfolio-info">
+                    <h3>Tên Dự Án 3</h3>
+                    <p>Mô tả ngắn gọn về dự án thứ ba, mục tiêu và kết quả.</p>
+                    <p><strong>Công nghệ:</strong> [Thêm công nghệ]</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2 class="section-title">Kết Nối Với Tôi</h2>
+        <div class="contact-content">
+            <p>Tôi luôn sẵn sàng kết nối và học hỏi. Hãy liên hệ với tôi qua các kênh sau:</p>
+            <div class="contact-details">
+                <div class="contact-method">
+                    <h4>Email</h4>
+                    <p>quocanhtran282@gmail.com</p>
+                </div>
+                <div class="contact-method">
+                    <h4>Mạng xã hội</h4>
+                    <p><a href="[Link LinkedIn/Facebook của bạn]" target="_blank" style="color: var(--accent-color); text-decoration: none;">[LinkedIn/Facebook]</a></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2023 Trần Quốc Anh. Toàn quyền được bảo lưu.</p>
+        <p>Thiết kế bởi Trần Quốc Anh | Powered by HTML/CSS</p>
+    </footer>
+
+</body>
+</html>
